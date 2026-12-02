@@ -17,8 +17,8 @@ func TestPathTransformFunc(t *testing.T) {
 		t.Errorf("Expected path name %s, but got %s", expectedPathName, pathKey.PathName)
 	}
 
-	if pathKey.Filename != expectedOriginalKey {
-		t.Errorf("Expected original key %s, but got %s", expectedOriginalKey, pathKey.Filename)
+	if pathKey.FileName != expectedOriginalKey {
+		t.Errorf("Expected original key %s, but got %s", expectedOriginalKey, pathKey.FileName)
 	}
 
 	fmt.Println(pathKey)
@@ -54,6 +54,10 @@ func TestStore(t *testing.T) {
 		t.Error(err)
 	}
 
+	if ok := s.Has(key); !ok {
+		t.Errorf("Expected key %s to exist, but it does not", key)
+	}
+
 	r, err := s.Read(key)
 	if err != nil {
 		t.Error(err)
@@ -66,4 +70,8 @@ func TestStore(t *testing.T) {
 	if string(b) != string(data) {
 		t.Errorf("Want %s have %s", data, b)
 	}
+
+	fmt.Println(string(b))
+
+	s.Delete(key)
 }
